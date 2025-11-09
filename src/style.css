@@ -29,3 +29,8 @@ body {
   border-collapse: collapse;
 }
 
+.average-seasons {
+  text-align: center;
+  margin-top: 20px;
+  color: darkcyan;
+}

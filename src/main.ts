@@ -5,6 +5,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div>
     <header id="header" class="header"></header>
     <table id="series-table" class="table"></table>
+    <h3 id='average-seasons' class="average-seasons"></h3>
   </div>
 `;
 
@@ -29,6 +30,8 @@ document.querySelector<HTMLTableElement>('#series-table')!.innerHTML = `
   </tbody>
 `;
 
+let averageSeasons = 0;
+
 series.map((serie) => {
   const tableBody = document.querySelector<HTMLTableElement>(
     '#series-table tbody'
@@ -45,6 +48,14 @@ series.map((serie) => {
     <td><img src="${serie.image}" alt="${serie.name}" width="100"></td>
   `;
 
+  averageSeasons += serie.seasons;
+
   tableBody.appendChild(row);
 });
+
+averageSeasons = averageSeasons / series.length;
+
+document.querySelector<HTMLHeadingElement>(
+  '#average-seasons'
+)!.innerHTML = `Seasons Average: ${averageSeasons.toFixed(2)}`;
 
